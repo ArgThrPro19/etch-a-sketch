@@ -4,18 +4,26 @@
     box-sizing: border-box;
 }
 
+body{
+    display:flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
 .above {
     display:flex;
     justify-content: center;
-    height: 100px;
+    height: 60px;
     padding-top: 25px;
     margin-bottom: 10px;
+    flex-grow: 0;
 }
 
 .board{
     display:flex;
+    flex: 1;
     flex-direction: column;
     justify-content:flex-start;
+    border: black solid 5px;
 }
 
 button{
@@ -29,9 +37,12 @@ button{
 
 .verticalBar{
     display:flex;
+    flex: 1;
 }
 
 .box{
-    border: black solid 4px;
+    border: black solid 1px;
+    flex: 1;
+
 }
 

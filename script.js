@@ -1,6 +1,10 @@
 let gridSide= 4;
-
 const board = document.querySelector(".board");
+
+//Default
+update(gridSide);
+
+
 
 function update(length){
     let boxes = Array.from(board.querySelectorAll(".board > div"));
@@ -12,10 +16,12 @@ function update(length){
         for(let j = 0; j < gridSide; j++){
             let newBox = document.createElement("div");
             newBox.classList.add("box");
-
+            verticalBar.appendChild(newBox);
         }
         verticalBar.classList.add("verticalBar");
         board.appendChild(verticalBar);
     }
-    
 }
+
+
+
