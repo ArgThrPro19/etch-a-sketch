@@ -26,6 +26,9 @@ function update(length){
 board.addEventListener("mouseover", function (e){
     if(e.target === board) return;
     if(e.target === e.relatedTarget) return;
+    if(Number(e.target.style.opacity) === 0){
+        e.target.style.backgroundColor = `rgb(${Math.random() * 255}, ${Math.random() * 255}, ${Math.random() * 255})`;
+    }
     e.target.style.opacity = +e.target.style.opacity + 0.2;
 });
 

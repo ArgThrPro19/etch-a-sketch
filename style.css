@@ -41,7 +41,6 @@ button{
 }
 
 .box{
-    border: black solid 1px;
     flex: 1;
     background-color: black;
     opacity: 0;
