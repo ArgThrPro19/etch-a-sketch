@@ -7,7 +7,7 @@ update(gridSide);
 
 
 function update(length){
-    let boxes = Array.from(board.querySelectorAll(".board > div"));
+    let boxes = Array.from(document.querySelectorAll(".board div"));
     for(const box of boxes){
         board.removeChild(box);
     }
@@ -22,6 +22,27 @@ function update(length){
         board.appendChild(verticalBar);
     }
 }
+
+board.addEventListener("mouseover", function (e){
+    if(e.target === board) return;
+    if(e.target === e.relatedTarget) return;
+    e.target.style.opacity = +e.target.style.opacity + 0.1;
+});
+
+const button = document.querySelector("button");
+
+button.addEventListener("click", () => promptNum())
+
+function promptNum(){
+    update(testNum(+prompt("Set grid size 1-100")));
+}
+
+
+function testNum(num){
+    if(num > 0 && num <= 100) return num;
+    return promptNum();
+}
+
 
 
 
