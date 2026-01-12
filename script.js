@@ -1,19 +1,19 @@
-let gridSide= 4;
+const DEFAULT_GRID_SIZE= 4;
 const board = document.querySelector(".board");
 
 //Default
-update(gridSide);
+update(DEFAULT_GRID_SIZE);
 
 
 
 function update(length){
-    let boxes = Array.from(document.querySelectorAll(".board div"));
+    let boxes = Array.from(document.querySelectorAll(".board > div"));
     for(const box of boxes){
         board.removeChild(box);
     }
-    for(let i = 0; i < gridSide; i++){
+    for(let i = 0; i < length; i++){
         let verticalBar = document.createElement("div");
-        for(let j = 0; j < gridSide; j++){
+        for(let j = 0; j < length; j++){
             let newBox = document.createElement("div");
             newBox.classList.add("box");
             verticalBar.appendChild(newBox);
@@ -26,7 +26,7 @@ function update(length){
 board.addEventListener("mouseover", function (e){
     if(e.target === board) return;
     if(e.target === e.relatedTarget) return;
-    e.target.style.opacity = +e.target.style.opacity + 0.1;
+    e.target.style.opacity = +e.target.style.opacity + 0.2;
 });
 
 const button = document.querySelector("button");
